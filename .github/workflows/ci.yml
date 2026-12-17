@@ -21,3 +21,13 @@ jobs:
         with:
           node-version: "lts/*"
       - run: npx -y @anthropic-ai/mcpb@2 validate manifest.json
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t paytraq-mcp .
+      - name: Smoke test
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+            | docker run -i --rm paytraq-mcp | grep -q paytraq_create_draft_invoice
