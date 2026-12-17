@@ -6,3 +6,4 @@ server.json
 *.mcpb
 dist/
 __pycache__/
+glama.json

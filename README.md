@@ -1,6 +1,6 @@
 # paytraq-mcp
 
-[![PyPI](https://img.shields.io/pypi/v/paytraq-mcp)](https://pypi.org/project/paytraq-mcp/) [![CI](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/paytraq-mcp)](https://pypi.org/project/paytraq-mcp/) [![CI](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![PayTraq MCP on Glama](https://glama.ai/mcp/servers/pomaxa/paytraq-mcp/badges/score.svg)](https://glama.ai/mcp/servers/pomaxa/paytraq-mcp)
 
 <!-- mcp-name: io.github.pomaxa/paytraq-mcp -->
 
@@ -57,6 +57,10 @@ claude mcp add paytraq -e PAYTRAQ_CLIENT_ID=your-client-id -e PAYTRAQ_CLIENT_SEC
 Without `uv`: `pip install paytraq-mcp` and use `"command": "paytraq-mcp"`, or run `python3 server.py` from a checkout.
 
 **macOS: keep the secret in the Keychain** instead of the config file. Run `security add-generic-password -s paytraq-client-secret -a paytraq -w` (it prompts for the secret) and leave `PAYTRAQ_CLIENT_SECRET` out.
+
+## Try it on Glama
+
+[PayTraq MCP is listed on Glama](https://glama.ai/mcp/servers/pomaxa/paytraq-mcp). There you can browse the server's tools, check its quality score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## Environment variables
 
