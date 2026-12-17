@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paytraq-mcp"
+dynamic = ["version"]
+description = "MCP server for PayTraq accounting: read-only access plus draft sales invoices"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "pomaxa" }]
+keywords = ["mcp", "model-context-protocol", "paytraq", "accounting", "invoices", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Intended Audience :: Financial and Insurance Industry",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/pomaxa/paytraq-mcp"
+Issues = "https://github.com/pomaxa/paytraq-mcp/issues"
+
+[project.scripts]
+paytraq-mcp = "paytraq_mcp.server:main"
+
+[tool.hatch.version]
+path = "paytraq_mcp/server.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["paytraq_mcp", "tests", "README.md", "LICENSE"]

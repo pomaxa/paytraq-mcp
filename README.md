@@ -1,5 +1,9 @@
 # paytraq-mcp
 
+[![PyPI](https://img.shields.io/pypi/v/paytraq-mcp)](https://pypi.org/project/paytraq-mcp/) [![CI](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+<!-- mcp-name: io.github.pomaxa/paytraq-mcp -->
+
 A small [Model Context Protocol](https://modelcontextprotocol.io) server for [PayTraq](https://paytraq.com) accounting. It lets an MCP client (Claude Desktop, Claude Code, etc.) read your PayTraq data and create **draft** sales invoices.
 
 - Single file, Python 3.9+ standard library only, stdio transport.
@@ -23,27 +27,36 @@ List tools accept `query`, `page` (from 0, 100 rows per page), `date_from`, `dat
 ## Setup
 
 1. In PayTraq: **My PayTraq → Integrations**, create an OAuth integration and note the client ID and secret.
-2. Store the secret:
-   - macOS (recommended): `security add-generic-password -s paytraq-client-secret -a paytraq -w` (you will be prompted for the secret)
-   - elsewhere: set `PAYTRAQ_CLIENT_SECRET` in the server's environment.
-3. Add the server to your MCP client. Claude Desktop (`claude_desktop_config.json`):
+2. Install it in your MCP client, one of:
+
+**Claude Desktop, one click.** Download `paytraq-mcp-<version>.mcpb` from the [latest release](https://github.com/pomaxa/paytraq-mcp/releases/latest), double-click it, and enter the client ID and secret. Needs Python 3.9+.
+
+**Claude Code:**
+
+```sh
+claude mcp add paytraq -e PAYTRAQ_CLIENT_ID=your-client-id -e PAYTRAQ_CLIENT_SECRET=your-secret -- uvx paytraq-mcp
+```
+
+**Any MCP client** (`claude_desktop_config.json`, Cursor, etc.):
 
 ```json
 {
   "mcpServers": {
     "paytraq": {
-      "command": "python3",
-      "args": ["/path/to/paytraq-mcp/server.py"],
+      "command": "uvx",
+      "args": ["paytraq-mcp"],
       "env": {
         "PAYTRAQ_CLIENT_ID": "your-client-id",
-        "PAYTRAQ_COMPANY_ID": "optional; defaults to the first company"
+        "PAYTRAQ_CLIENT_SECRET": "your-secret"
       }
     }
   }
 }
 ```
 
-Claude Code: `claude mcp add paytraq -e PAYTRAQ_CLIENT_ID=your-client-id -- python3 /path/to/paytraq-mcp/server.py`
+Without `uv`: `pip install paytraq-mcp` and use `"command": "paytraq-mcp"`, or run `python3 server.py` from a checkout.
+
+**macOS: keep the secret in the Keychain** instead of the config file. Run `security add-generic-password -s paytraq-client-secret -a paytraq -w` (it prompts for the secret) and leave `PAYTRAQ_CLIENT_SECRET` out.
 
 ## Environment variables
 
@@ -59,6 +72,14 @@ Claude Code: `claude mcp add paytraq -e PAYTRAQ_CLIENT_ID=your-client-id -- pyth
 - PayTraq API docs: https://paytraq.com/api (XML only, ~1 rps, 100/min, 10k/day).
 - Draft invoice creation has been built against the API docs; check the first draft in the PayTraq UI.
 - Not affiliated with PayTraq.
+
+## Development
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Releases: bump the version in `paytraq_mcp/server.py`, `manifest.json` and `server.json`, then push a `vX.Y.Z` tag. GitHub Actions publishes to PyPI and the MCP Registry and attaches the `.mcpb` bundle to the GitHub release.
 
 ## License
 

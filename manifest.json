@@ -1,0 +1,63 @@
+{
+  "manifest_version": "0.3",
+  "name": "paytraq-mcp",
+  "display_name": "PayTraq",
+  "version": "0.3.0",
+  "description": "Read your PayTraq accounting data and create draft sales invoices.",
+  "long_description": "Read-only access to PayTraq clients, sales, purchases, payments, journals and reports, plus creating DRAFT sales invoices after a preview. It never approves, posts or sends documents.",
+  "author": { "name": "pomaxa", "url": "https://github.com/pomaxa" },
+  "repository": { "type": "git", "url": "https://github.com/pomaxa/paytraq-mcp" },
+  "homepage": "https://github.com/pomaxa/paytraq-mcp",
+  "support": "https://github.com/pomaxa/paytraq-mcp/issues",
+  "license": "MIT",
+  "keywords": ["paytraq", "accounting", "invoices", "latvia"],
+  "server": {
+    "type": "python",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["${__dirname}/server.py"],
+      "env": {
+        "PAYTRAQ_CLIENT_ID": "${user_config.client_id}",
+        "PAYTRAQ_CLIENT_SECRET": "${user_config.client_secret}",
+        "PAYTRAQ_COMPANY_ID": "${user_config.company_id}"
+      },
+      "platform_overrides": {
+        "win32": { "command": "python" }
+      }
+    }
+  },
+  "tools": [
+    { "name": "paytraq_get", "description": "Read-only GET to any PayTraq API path" },
+    { "name": "paytraq_clients", "description": "List clients" },
+    { "name": "paytraq_sales", "description": "List sales documents" },
+    { "name": "paytraq_purchases", "description": "List purchase documents" },
+    { "name": "paytraq_payments", "description": "List payments" },
+    { "name": "paytraq_create_draft_invoice", "description": "Preview, then create a draft sales invoice" }
+  ],
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID",
+      "description": "OAuth client ID from My PayTraq > Integrations",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client secret",
+      "description": "OAuth client secret. On macOS you can leave it empty and keep it in the Keychain instead (service paytraq-client-secret).",
+      "sensitive": true,
+      "required": false
+    },
+    "company_id": {
+      "type": "string",
+      "title": "Company ID",
+      "description": "Optional. Defaults to the first company the integration can access.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "python": ">=3.9" }
+  }
+}

@@ -1,0 +1,8 @@
+tests/
+.github/
+pyproject.toml
+server.json
+.gitignore
+*.mcpb
+dist/
+__pycache__/
