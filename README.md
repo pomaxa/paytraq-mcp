@@ -54,6 +54,8 @@ claude mcp add paytraq -e PAYTRAQ_CLIENT_ID=your-client-id -e PAYTRAQ_CLIENT_SEC
 }
 ```
 
+**Docker:** `docker build -t paytraq-mcp .` and use `"command": "docker", "args": ["run", "-i", "--rm", "-e", "PAYTRAQ_CLIENT_ID", "-e", "PAYTRAQ_CLIENT_SECRET", "paytraq-mcp"]`.
+
 Without `uv`: `pip install paytraq-mcp` and use `"command": "paytraq-mcp"`, or run `python3 server.py` from a checkout.
 
 **macOS: keep the secret in the Keychain** instead of the config file. Run `security add-generic-password -s paytraq-client-secret -a paytraq -w` (it prompts for the secret) and leave `PAYTRAQ_CLIENT_SECRET` out.

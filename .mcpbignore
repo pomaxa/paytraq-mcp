@@ -7,3 +7,5 @@ server.json
 dist/
 __pycache__/
 glama.json
+Dockerfile
+.dockerignore

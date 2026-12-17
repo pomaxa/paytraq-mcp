@@ -1,0 +1,6 @@
+.git
+.github
+tests
+dist
+*.mcpb
+__pycache__
