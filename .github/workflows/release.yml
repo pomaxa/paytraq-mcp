@@ -1,14 +1,38 @@
 name: Release
 
-# Push a tag like v0.3.0. The version must match paytraq_mcp/server.py,
-# manifest.json and server.json.
+# Releases whenever main carries a version that has no vX.Y.Z tag yet
+# (or when a vX.Y.Z tag is pushed). The version must match
+# paytraq_mcp/server.py, manifest.json and server.json.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: |
+          set -euo pipefail
+          v=$(python3 -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('paytraq_mcp/server.py').read()).group(1))")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] || [ -z "$(git ls-remote --tags origin "refs/tags/v$v")" ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -17,10 +41,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "lts/*"
-      - name: Check versions match the tag
+      - name: Check versions match
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_NAME#v}"
+          tag="$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$VERSION" ]; then exit 1; fi
           py=$(python -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('paytraq_mcp/server.py').read()).group(1))")
           mf=$(jq -r .version manifest.json)
           sj=$(jq -r .version server.json)
@@ -29,7 +54,7 @@ jobs:
           [ "$tag" = "$py" ] && [ "$tag" = "$mf" ] && [ "$tag" = "$sj" ] && [ "$tag" = "$pk" ]
       - run: python -m unittest discover -s tests -v
       - run: python -m pip install build && python -m build
-      - run: npx -y @anthropic-ai/mcpb@2 pack . "dist/paytraq-mcp-${GITHUB_REF_NAME#v}.mcpb"
+      - run: npx -y @anthropic-ai/mcpb@2 pack . "dist/paytraq-mcp-$VERSION.mcpb"
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -50,7 +75,7 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
 
   github-release:
-    needs: build
+    needs: [check, pypi]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -61,7 +86,8 @@ jobs:
           path: dist/
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+          TAG: v${{ needs.check.outputs.version }}
+        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
 
   mcp-registry:
     needs: pypi
