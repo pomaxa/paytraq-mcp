@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="paytraq-mcp">
+  <rect width="1024" height="1024" rx="224" fill="#070a1b"/>
+  <g fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <!-- document with folded corner -->
+    <path d="M318 640 V262 Q318 222 358 222 H582 L726 366 V412"/>
+    <path d="M582 222 V326 Q582 366 622 366 H726"/>
+    <!-- ledger rows -->
+    <path d="M394 300 H514 M394 374 H514 M394 456 H556 M394 538 H514"/>
+    <!-- plug and cable -->
+    <path d="M356 684 H420 A56 56 0 0 1 420 796 H356 Z" fill="#070a1b"/>
+    <path d="M250 712 H356 M250 768 H356"/>
+    <path d="M476 740 H700 Q736 740 736 704 V694"/>
+  </g>
+  <!-- SHVETS double slash -->
+  <g stroke="#d03434" stroke-width="32" stroke-linecap="round">
+    <path d="M532 664 L640 462 M666 664 L774 462"/>
+  </g>
+</svg>

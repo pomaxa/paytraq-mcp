@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="paytraq-mcp logo"></p>
+
 # paytraq-mcp
 
 [![PyPI](https://img.shields.io/pypi/v/paytraq-mcp)](https://pypi.org/project/paytraq-mcp/) [![CI](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/pomaxa/paytraq-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![PayTraq MCP on Glama](https://glama.ai/mcp/servers/pomaxa/paytraq-mcp/badges/score.svg)](https://glama.ai/mcp/servers/pomaxa/paytraq-mcp)

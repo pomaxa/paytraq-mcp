@@ -7,6 +7,7 @@
   "long_description": "Read-only access to PayTraq clients, sales, purchases, payments, journals and reports, plus creating DRAFT sales invoices after a preview. It never approves, posts or sends documents.",
   "author": { "name": "pomaxa", "url": "https://github.com/pomaxa" },
   "repository": { "type": "git", "url": "https://github.com/pomaxa/paytraq-mcp" },
+  "icon": "assets/icon.png",
   "homepage": "https://github.com/pomaxa/paytraq-mcp",
   "support": "https://github.com/pomaxa/paytraq-mcp/issues",
   "license": "MIT",
