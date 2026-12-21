@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
-authors = [{ name = "pomaxa" }]
+authors = [{ name = "Romans Shvets" }]
 keywords = ["mcp", "model-context-protocol", "paytraq", "accounting", "invoices", "claude"]
 classifiers = [
   "Programming Language :: Python :: 3",

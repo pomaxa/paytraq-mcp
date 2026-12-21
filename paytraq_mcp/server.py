@@ -23,7 +23,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 BASE = "https://go.paytraq.com"
 CLIENT_ID = os.environ.get("PAYTRAQ_CLIENT_ID", "")
